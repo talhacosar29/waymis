@@ -1,0 +1,156 @@
+---
+import { location } from "../data/locations";
+import { copy } from "../data/content";
+import CTAButton from "./CTAButton.astro";
+import { site } from "../data/site";
+
+interface Props {
+  heading?: string;
+  body?: string;
+  compact?: boolean;
+}
+
+const {
+  heading = copy.visit.heading,
+  body = copy.visit.body,
+  compact = false,
+} = Astro.props;
+---
+
+<section class:list={["location", { compact }]} id="konum">
+  <div class="container-wide wrap">
+    <div class="copy">
+      <p class="eyebrow">{copy.visit.label}</p>
+      <h2 class="serif">{heading}</h2>
+      <p class="body">{body}</p>
+    </div>
+
+    <div class="card">
+      <p class="name">{location.name}</p>
+      <p class="city">{location.district} / {location.city}</p>
+      <address>{location.addressFull}</address>
+
+      <dl>
+        <div>
+          <dt>Saatler</dt>
+          <dd>
+            {location.hours.map((item) => (
+              <span>{item.days}: {item.open} – {item.close}</span>
+            ))}
+          </dd>
+        </div>
+        <div>
+          <dt>Telefon</dt>
+          <dd><a href={`tel:${location.phoneTel}`}>{location.phoneDisplay}</a></dd>
+        </div>
+      </dl>
+
+      <div class="actions">
+        <CTAButton href={location.mapsUrl} label="Yol Tarifi Al →" />
+        <CTAButton href={site.instagram} label="Instagram" variant="line" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .location {
+    padding: var(--space-9) 0;
+    background: var(--color-espresso);
+    color: var(--color-cream);
+  }
+
+  .compact {
+    padding: var(--space-8) 0;
+  }
+
+  .wrap {
+    display: grid;
+    gap: 3rem;
+  }
+
+  h2 {
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    max-width: 12ch;
+    margin: 1rem 0 1.2rem;
+  }
+
+  .body {
+    max-width: 34ch;
+    color: rgba(245, 239, 230, 0.72);
+  }
+
+  .card {
+    border-top: 1px solid rgba(245, 239, 230, 0.16);
+    padding-top: 1.6rem;
+  }
+
+  .name {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+  }
+
+  .city,
+  address,
+  dd {
+    font-style: normal;
+    color: rgba(245, 239, 230, 0.78);
+  }
+
+  .city {
+    margin: 0.2rem 0 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+  }
+
+  dl {
+    display: grid;
+    gap: 1.2rem;
+    margin: 1.6rem 0 1.8rem;
+  }
+
+  dt {
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-beige);
+    margin-bottom: 0.4rem;
+  }
+
+  dd {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.95rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .actions :global(.btn-line) {
+    color: var(--color-cream);
+    border-color: rgba(245, 239, 230, 0.3);
+  }
+
+  .actions :global(.btn-line:hover) {
+    background: var(--color-cream);
+    color: var(--color-espresso);
+  }
+
+  @media (min-width: 880px) {
+    .wrap {
+      grid-template-columns: 1fr 0.9fr;
+      align-items: end;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .actions :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

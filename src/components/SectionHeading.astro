@@ -1,0 +1,41 @@
+---
+interface Props {
+  as?: "h1" | "h2" | "h3";
+  label?: string;
+  title: string;
+  align?: "left" | "center";
+}
+
+const { as: Tag = "h2", label, title, align = "left" } = Astro.props;
+---
+
+<header class:list={["section-heading", align]}>
+  {label && <p class="eyebrow reveal">{label}</p>}
+  <Tag class="serif reveal reveal-delay-1" set:html={title.replace(/\n/g, "<br />")} />
+</header>
+
+<style>
+  .section-heading {
+    max-width: 18ch;
+  }
+
+  .section-heading.center {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .section-heading .eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .section-heading :global(h1),
+  .section-heading :global(h2),
+  .section-heading :global(h3),
+  .serif {
+    font-family: var(--font-serif);
+    font-size: var(--text-3xl);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+</style>

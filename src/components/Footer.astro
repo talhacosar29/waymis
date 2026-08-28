@@ -1,0 +1,120 @@
+---
+import { site, nav } from "../data/site";
+import { location } from "../data/locations";
+import { copy } from "../data/content";
+---
+
+<footer class="footer">
+  <div class="container-wide">
+    <p class="statement serif">{copy.footer.statement}</p>
+
+    <div class="grid">
+      <div>
+        <p class="brand">{site.name}</p>
+        <p class="tag">{site.tagline}</p>
+      </div>
+
+      <nav aria-label="Alt menü">
+        {nav.filter((item) => item.href !== "/").map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+      </nav>
+
+      <div>
+        <p class="meta-label">Sosyal</p>
+        <a href={site.instagram} target="_blank" rel="noreferrer">Instagram</a>
+      </div>
+
+      <div>
+        <p class="meta-label">Konum</p>
+        <p>{location.district} / {location.city}</p>
+        <p class="hours">{location.hoursShort}</p>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <p>© {new Date().getFullYear()} {copy.footer.copyright}</p>
+      <p>{location.addressFull}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-espresso);
+    color: var(--color-cream);
+    padding: 5.5rem 0 2rem;
+  }
+
+  .statement {
+    font-size: clamp(3.2rem, 9vw, 7.5rem);
+    line-height: 0.92;
+    max-width: 10ch;
+    margin-bottom: 4.5rem;
+  }
+
+  .grid {
+    display: grid;
+    gap: 2rem 3rem;
+    grid-template-columns: 1fr;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(245, 239, 230, 0.12);
+  }
+
+  .brand {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    letter-spacing: 0.2em;
+  }
+
+  .tag {
+    margin-top: 0.45rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-beige);
+  }
+
+  nav,
+  .grid a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .meta-label {
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-beige);
+    margin-bottom: 0.7rem;
+  }
+
+  .hours,
+  .grid p {
+    color: rgba(245, 239, 230, 0.78);
+  }
+
+  .bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-top: 1.5rem;
+    font-size: 0.78rem;
+    color: rgba(245, 239, 230, 0.55);
+  }
+
+  @media (min-width: 800px) {
+    .grid {
+      grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+    }
+
+    .bottom {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+</style>

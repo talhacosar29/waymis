@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import EditorialSection from "../components/EditorialSection.astro";
+import ProductGrid from "../components/ProductGrid.astro";
+import AtmosphereSection from "../components/AtmosphereSection.astro";
+import InstagramSection from "../components/InstagramSection.astro";
+import LocationSection from "../components/LocationSection.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import CTAButton from "../components/CTAButton.astro";
+import { copy } from "../data/content";
+import { seo } from "../data/site";
+import { photos } from "../data/media";
+---
+
+<BaseLayout title={seo.home.title} description={seo.home.description}>
+  <Hero
+    image={photos.heroBreakfast}
+    kicker={copy.hero.kicker}
+    kickerSub={copy.hero.kickerSub}
+    heading={copy.hero.heading}
+    lede={copy.hero.lede}
+    locationLabel={copy.hero.locationLabel}
+    primaryHref="/menu"
+    primaryLabel={copy.hero.primaryCta}
+    secondaryHref="/iletisim"
+    secondaryLabel={copy.hero.secondaryCta}
+  />
+
+  <EditorialSection
+    label={copy.intro.label}
+    heading={copy.intro.heading}
+    body={copy.intro.body}
+    ctaHref="/hakkimizda"
+    ctaLabel={copy.intro.cta}
+    image={photos.coffeeClose}
+    imageAlt="Fincanda kahve"
+  />
+
+  <ProductGrid>
+    <div class="fav-head">
+      <SectionHeading label={copy.favorites.label} title={copy.favorites.heading} />
+      <div class="fav-copy reveal reveal-delay-2">
+        <p>{copy.favorites.body}</p>
+        <CTAButton href="/menu" label="Menüyü Gör →" variant="line" />
+      </div>
+    </div>
+  </ProductGrid>
+
+  <AtmosphereSection />
+  <InstagramSection />
+  <LocationSection />
+</BaseLayout>
+
+<style>
+  .fav-head {
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  .fav-copy p {
+    max-width: 32ch;
+    color: var(--color-muted);
+    margin-bottom: 1.2rem;
+  }
+
+  @media (min-width: 800px) {
+    .fav-head {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+  }
+</style>

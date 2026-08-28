@@ -1,0 +1,17 @@
+{
+  "name": "WAYMIS Tost & Coffee",
+  "short_name": "WAYMIS",
+  "description": "Üsküdar’da kahvaltı, tost, gözleme ve kahve.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5EFE6",
+  "theme_color": "#1C1713",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

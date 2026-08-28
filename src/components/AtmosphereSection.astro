@@ -1,0 +1,92 @@
+---
+import { Image } from "astro:assets";
+import { photos } from "../data/media";
+import { copy } from "../data/content";
+---
+
+<section class="atmosphere">
+  <div class="container-wide">
+    <div class="intro reveal">
+      <h2 class="serif">{copy.atmosphere.heading}</h2>
+      <p class="lines">
+        {copy.atmosphere.lines.map((line) => (
+          <span>{line}</span>
+        ))}
+      </p>
+      <p class="body">{copy.atmosphere.body}</p>
+    </div>
+
+    <div class="frames">
+      <figure class="image-reveal one">
+        <Image src={photos.pexelsPeople} alt="Kahvaltı masasında sohbet ve çay" widths={[700, 1100]} sizes="(min-width: 900px) 50vw, 100vw" quality={76} />
+      </figure>
+      <figure class="image-reveal two">
+        <Image src={photos.handsCoffee} alt="Kahve fincanları" widths={[500, 800]} sizes="(min-width: 900px) 28vw, 100vw" quality={76} />
+      </figure>
+      <figure class="image-reveal three">
+        <Image src={photos.cafeWindow} alt="Pencereden süzülen ışıkta kafe" widths={[500, 800]} sizes="(min-width: 900px) 28vw, 100vw" quality={76} />
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .atmosphere {
+    padding: var(--space-8) 0 var(--space-9);
+  }
+
+  .intro {
+    display: grid;
+    gap: 1.2rem;
+    margin-bottom: 2.8rem;
+  }
+
+  h2 {
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    max-width: 12ch;
+  }
+
+  .lines {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-style: italic;
+    line-height: 1.25;
+    color: var(--color-dark);
+  }
+
+  .body {
+    max-width: 38ch;
+    color: var(--color-muted);
+  }
+
+  .frames {
+    display: grid;
+    gap: 1rem;
+  }
+
+  figure {
+    margin: 0;
+    min-height: 16rem;
+  }
+
+  .one { min-height: 22rem; }
+
+  @media (min-width: 860px) {
+    .intro {
+      grid-template-columns: 1.1fr 0.8fr 0.9fr;
+      align-items: end;
+    }
+
+    .frames {
+      grid-template-columns: 1.4fr 0.8fr;
+      grid-template-rows: 18rem 16rem;
+    }
+
+    .one {
+      grid-row: span 2;
+      min-height: auto;
+    }
+  }
+</style>

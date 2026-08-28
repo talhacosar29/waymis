@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import MenuCategory from "../components/MenuCategory.astro";
+import { copy } from "../data/content";
+import { seo } from "../data/site";
+import { photos } from "../data/media";
+import { categories, productsByCategory } from "../data/products";
+---
+
+<BaseLayout title={seo.menu.title} description={seo.menu.description}>
+  <PageHero
+    kicker={copy.menu.kicker}
+    heading={copy.menu.heading}
+    lede={copy.menu.lede}
+    image={photos.tost}
+    alt="Izgara tost"
+  />
+
+  <section class="menu">
+    <div class="container">
+      <p class="note reveal">{copy.menu.note}</p>
+      <div class="cols">
+        {categories.map((category) => (
+          <MenuCategory title={category.label} items={productsByCategory(category.id)} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .menu {
+    padding: var(--space-8) 0 var(--space-9);
+  }
+
+  .note {
+    color: var(--color-muted);
+    max-width: 46ch;
+    margin-bottom: 2.5rem;
+  }
+
+  @media (min-width: 860px) {
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 4.5rem;
+    }
+  }
+</style>

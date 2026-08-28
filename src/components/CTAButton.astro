@@ -1,0 +1,23 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  variant?: "primary" | "ghost" | "line";
+  full?: boolean;
+  ariaLabel?: string;
+}
+
+const { href, label, variant = "primary", full = false, ariaLabel } = Astro.props;
+const external = href.startsWith("http");
+---
+
+<a
+  class:list={["btn", `btn-${variant}`, { "btn-full": full }]}
+  href={href}
+  aria-label={ariaLabel || label}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noreferrer" : undefined}
+>
+  <span>{label}</span>
+  <span class="arrow" aria-hidden="true">→</span>
+</a>

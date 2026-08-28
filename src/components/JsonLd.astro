@@ -1,0 +1,32 @@
+---
+import { site } from "../data/site";
+import { location } from "../data/locations";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  name: site.legalName,
+  alternateName: ["WAYMIS", "WAYMIS Cafe"],
+  url: site.url,
+  image: `${site.url}/og.jpg`,
+  telephone: location.phoneTel,
+  servesCuisine: ["Turkish", "Breakfast", "Cafe"],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `${location.street} ${location.streetNumber}`,
+    addressLocality: location.district,
+    addressRegion: location.city,
+    postalCode: location.postalCode,
+    addressCountry: "TR",
+  },
+  openingHoursSpecification: location.openingHoursSpecification.map((item) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: item.dayOfWeek,
+    opens: item.opens,
+    closes: item.closes,
+  })),
+  sameAs: [site.instagram],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

@@ -1,0 +1,97 @@
+---
+import { Image } from "astro:assets";
+import { instagramTiles } from "../data/gallery";
+import { copy } from "../data/content";
+import { site } from "../data/site";
+import CTAButton from "./CTAButton.astro";
+---
+
+<section class="ig">
+  <div class="container-wide">
+    <div class="head">
+      <h2 class="serif reveal">{copy.instagram.heading}</h2>
+      <div class="reveal reveal-delay-1">
+        <p>{copy.instagram.body}</p>
+        <CTAButton href={site.instagram} label={`${copy.instagram.cta} →`} variant="line" />
+      </div>
+    </div>
+
+    <div class="grid">
+      {instagramTiles.map((tile, index) => (
+        <a
+          class:list={["cell", "image-reveal", "zoom-img", { feature: tile.featured }]}
+          href={site.instagram}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${tile.alt} — Instagram`}
+        >
+          <Image
+            src={tile.image}
+            alt={tile.alt}
+            widths={[400, 800, 1200]}
+            sizes={index === 0 ? "(min-width: 900px) 50vw, 100vw" : "(min-width: 900px) 25vw, 50vw"}
+            quality={74}
+          />
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ig {
+    padding: 0 0 var(--space-9);
+  }
+
+  .head {
+    display: grid;
+    gap: 1.2rem;
+    margin-bottom: 2.4rem;
+  }
+
+  h2 {
+    font-size: var(--text-3xl);
+    max-width: 10ch;
+  }
+
+  p {
+    color: var(--color-muted);
+    max-width: 32ch;
+    margin-bottom: 1.2rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .cell {
+    min-height: 11rem;
+    display: block;
+  }
+
+  .feature {
+    grid-column: span 2;
+    min-height: 22rem;
+  }
+
+  @media (min-width: 860px) {
+    .head {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+
+    .grid {
+      grid-template-columns: 1.4fr 0.8fr 0.8fr;
+      grid-template-rows: 16rem 16rem;
+      gap: 1rem;
+    }
+
+    .feature {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      min-height: auto;
+    }
+  }
+</style>

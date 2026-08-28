@@ -1,0 +1,12 @@
+---
+interface Props {
+  class?: string;
+  delay?: 1 | 2 | 3 | 4;
+}
+
+const { class: className, delay } = Astro.props;
+---
+
+<div class:list={["reveal", delay && `reveal-delay-${delay}`, className]}>
+  <slot />
+</div>

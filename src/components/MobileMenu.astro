@@ -1,0 +1,76 @@
+---
+import { nav, site } from "../data/site";
+---
+
+<div
+  id="mobile-menu"
+  class="mobile-menu"
+  data-mobile-menu
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="Mobil menü"
+>
+  <div class="inner">
+    <p class="eyebrow">Menü</p>
+    <nav>
+      {nav.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+    <a class="visit" href="/menu">Menüyü Gör →</a>
+    <p class="place">{site.city}</p>
+  </div>
+</div>
+
+<style>
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background: var(--color-cream);
+    display: grid;
+    place-items: center;
+    padding: calc(var(--header-h) + 1rem) var(--gutter) 2rem;
+  }
+
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  .inner {
+    width: min(28rem, 100%);
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 1.6rem 0 2.2rem;
+  }
+
+  nav a {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 10vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+
+  .visit {
+    display: inline-flex;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-bottom: 1px solid var(--color-text);
+    padding-bottom: 0.2rem;
+  }
+
+  .place {
+    margin-top: 2.5rem;
+    color: var(--color-muted);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+  }
+</style>

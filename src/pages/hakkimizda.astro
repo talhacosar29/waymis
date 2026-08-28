@@ -1,0 +1,107 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ImageReveal from "../components/ImageReveal.astro";
+import LocationSection from "../components/LocationSection.astro";
+import { copy } from "../data/content";
+import { seo } from "../data/site";
+import { photos } from "../data/media";
+
+const sections = copy.about.sections;
+const images = [photos.kahvaltiTray, photos.menemen, photos.coffee, photos.pexelsPeople, photos.waymisCafe1];
+---
+
+<BaseLayout title={seo.about.title} description={seo.about.description}>
+  <PageHero
+    kicker={copy.about.heroKicker}
+    heading={copy.about.heroHeading}
+    lede={copy.about.heroLede}
+    image={photos.restaurantTable}
+    alt="Sıcak ışıklı kafe masası"
+  />
+
+  <section class="what">
+    <div class="container-wide grid">
+      <div>
+        <p class="eyebrow reveal">{copy.about.whatIs.label}</p>
+        <h2 class="serif reveal reveal-delay-1" set:html={copy.about.whatIs.heading.replace(/\n/g, "<br />")} />
+      </div>
+      <p class="reveal reveal-delay-2">{copy.about.whatIs.body}</p>
+    </div>
+  </section>
+
+  {sections.map((section, index) => (
+    <section class="block">
+      <div class="container-wide layout">
+        <div class:list={["photo", { flip: index % 2 === 1 }]}>
+          <ImageReveal src={images[index]} alt={section.heading} sizes="(min-width: 900px) 48vw, 100vw" />
+        </div>
+        <div class="copy">
+          <p class="eyebrow reveal">{section.label}</p>
+          <h2 class="serif reveal reveal-delay-1">{section.heading}</h2>
+          <p class="reveal reveal-delay-2">{section.body}</p>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <LocationSection compact />
+</BaseLayout>
+
+<style>
+  .what {
+    padding: var(--space-9) 0 var(--space-8);
+  }
+
+  .grid {
+    display: grid;
+    gap: 1.6rem;
+  }
+
+  h2 {
+    font-size: clamp(2.3rem, 5vw, 4.2rem);
+    max-width: 12ch;
+    margin-top: 0.9rem;
+  }
+
+  .grid p:last-child,
+  .copy p:last-child {
+    max-width: 38ch;
+    color: var(--color-muted);
+    font-size: 1.05rem;
+  }
+
+  .block {
+    padding-bottom: var(--space-8);
+  }
+
+  .layout {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .photo {
+    min-height: 22rem;
+  }
+
+  .copy h2 {
+    margin: 0.8rem 0 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: end;
+    }
+
+    .layout {
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5rem;
+    }
+
+    .flip {
+      order: 2;
+    }
+  }
+</style>

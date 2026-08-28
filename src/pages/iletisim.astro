@@ -1,0 +1,143 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CTAButton from "../components/CTAButton.astro";
+import ImageReveal from "../components/ImageReveal.astro";
+import { copy } from "../data/content";
+import { seo, site } from "../data/site";
+import { location } from "../data/locations";
+import { photos } from "../data/media";
+---
+
+<BaseLayout title={seo.contact.title} description={seo.contact.description}>
+  <PageHero
+    kicker={copy.contact.kicker}
+    heading={copy.contact.heading}
+    lede={copy.contact.lede}
+    image={photos.waymisCafe1}
+    alt="WAYMIS Cafe, Üsküdar"
+  />
+
+  <section class="contact">
+    <div class="container-wide layout">
+      <div class="details">
+        <p class="name serif">{location.name}</p>
+        <p class="city">{location.district} / {location.city}</p>
+
+        <div class="list">
+          <div>
+            <p class="label">Adres</p>
+            <address>{location.addressFull}</address>
+          </div>
+          <div>
+            <p class="label">Telefon</p>
+            <a class="phone" href={`tel:${location.phoneTel}`}>{location.phoneDisplay}</a>
+          </div>
+          <div>
+            <p class="label">Saatler</p>
+            <ul>
+              {location.hours.map((item) => (
+                <li>{item.days}: {item.open} – {item.close}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p class="label">Instagram</p>
+            <a href={site.instagram} target="_blank" rel="noreferrer">{site.instagramHandle}</a>
+          </div>
+        </div>
+
+        <div class="actions">
+          <CTAButton href={location.mapsUrl} label={copy.contact.mapCta} />
+          <CTAButton href={`tel:${location.phoneTel}`} label={copy.contact.callCta} variant="line" />
+          <CTAButton href={site.instagram} label={copy.contact.instagramCta} variant="line" />
+        </div>
+      </div>
+
+      <div class="photo">
+        <ImageReveal src={photos.waymisCafe2} alt="WAYMIS Cafe dış cephe, Üsküdar" sizes="(min-width: 900px) 46vw, 100vw" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    padding: var(--space-8) 0 var(--space-9);
+  }
+
+  .layout {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .name {
+    font-size: 2.4rem;
+  }
+
+  .city {
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+    color: var(--color-muted);
+    margin: 0.3rem 0 2rem;
+  }
+
+  .list {
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  .label {
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-terracotta);
+    margin-bottom: 0.35rem;
+  }
+
+  address,
+  li,
+  .list a {
+    font-style: normal;
+    color: var(--color-text);
+  }
+
+  .phone {
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  .actions {
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 2.2rem;
+  }
+
+  .photo {
+    min-height: 22rem;
+  }
+
+  @media (min-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 4rem;
+    }
+
+    .actions {
+      grid-template-columns: 1fr;
+      max-width: 22rem;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .actions :global(.btn) {
+      width: 100%;
+    }
+
+    .phone {
+      font-size: 1.6rem;
+    }
+  }
+</style>

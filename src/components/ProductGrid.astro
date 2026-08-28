@@ -1,0 +1,76 @@
+---
+import ProductFeature from "./ProductFeature.astro";
+import { featuredProducts } from "../data/products";
+import { productImages } from "../data/media";
+
+const [first, ...rest] = featuredProducts;
+---
+
+<section class="favorites">
+  <div class="container-wide">
+    <slot />
+    <div class="board">
+      {first && (
+        <ProductFeature
+          name={first.name}
+          description={first.description}
+          image={productImages[first.image as keyof typeof productImages]}
+          layout="featured"
+        />
+      )}
+      <div class="pair">
+        {rest.slice(0, 2).map((item) => (
+          <ProductFeature
+            name={item.name}
+            description={item.description}
+            image={productImages[item.image as keyof typeof productImages]}
+          />
+        ))}
+      </div>
+      <div class="trio">
+        {rest.slice(2).map((item) => (
+          <ProductFeature
+            name={item.name}
+            description={item.description}
+            image={productImages[item.image as keyof typeof productImages]}
+            layout="compact"
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .favorites {
+    padding-bottom: var(--space-9);
+  }
+
+  .board {
+    display: grid;
+    gap: 2.2rem 1.4rem;
+    margin-top: 3rem;
+  }
+
+  .pair,
+  .trio {
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  @media (min-width: 800px) {
+    .pair {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: end;
+    }
+
+    .trio {
+      grid-template-columns: 0.9fr 1.1fr 0.8fr;
+      align-items: start;
+    }
+
+    .trio :global(.feature:nth-child(2)) {
+      transform: translateY(2.4rem);
+    }
+  }
+</style>

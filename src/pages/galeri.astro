@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import GalleryGrid from "../components/GalleryGrid.astro";
+import CTAButton from "../components/CTAButton.astro";
+import { copy } from "../data/content";
+import { seo, site } from "../data/site";
+import { photos } from "../data/media";
+---
+
+<BaseLayout title={seo.gallery.title} description={seo.gallery.description}>
+  <PageHero
+    kicker={copy.gallery.kicker}
+    heading={copy.gallery.heading}
+    lede={copy.gallery.lede}
+    image={photos.kahvaltiPlates}
+    alt="Kahvaltı tabakları"
+  />
+
+  <section class="galeri">
+    <div class="container-wide">
+      <GalleryGrid />
+      <div class="cta reveal">
+        <CTAButton href={site.instagram} label={`${copy.instagram.cta} →`} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .galeri {
+    padding: var(--space-8) 0 var(--space-9);
+  }
+
+  .cta {
+    margin-top: 2.4rem;
+  }
+</style>

@@ -1,0 +1,255 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import CTAButton from "./CTAButton.astro";
+
+interface Props {
+  image: ImageMetadata;
+  kicker: string;
+  kickerSub?: string;
+  heading: string;
+  lede: string;
+  locationLabel?: string;
+  primaryHref: string;
+  primaryLabel: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+const {
+  image,
+  kicker,
+  kickerSub,
+  heading,
+  lede,
+  locationLabel,
+  primaryHref,
+  primaryLabel,
+  secondaryHref,
+  secondaryLabel,
+} = Astro.props;
+---
+
+<section class="hero" aria-label="Karşılama">
+  <div class="media">
+    <Image
+      src={image}
+      alt="Kahvaltı, tost ve kahve dolu bir sofra"
+      widths={[720, 1080, 1600, 2200]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      quality={78}
+    />
+  </div>
+  <div class="veil"></div>
+
+  <div class="content">
+    <p class="kicker">
+      <span>{kicker}</span>
+      {kickerSub && <span class="sub">{kickerSub}</span>}
+    </p>
+    <h1 class="serif">{heading}</h1>
+    <p class="lede">{lede}</p>
+    <div class="actions">
+      <CTAButton href={primaryHref} label={primaryLabel} />
+      {secondaryHref && secondaryLabel && (
+        <CTAButton href={secondaryHref} label={secondaryLabel} variant="ghost" />
+      )}
+    </div>
+  </div>
+
+  {locationLabel && <p class="place">{locationLabel}</p>}
+
+  <a class="scroll" href="#intro" aria-label="Aşağı kaydır">
+    <span>Kaydır</span>
+    <i></i>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    color: var(--color-cream);
+    display: grid;
+    place-items: end start;
+    overflow: hidden;
+  }
+
+  .media,
+  .veil {
+    position: absolute;
+    inset: 0;
+  }
+
+  .media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    transform: scale(1.04);
+    animation: heroZoom 18s var(--ease) forwards;
+  }
+
+  .veil {
+    background:
+      linear-gradient(180deg, rgba(18, 13, 10, 0.28) 0%, rgba(18, 13, 10, 0.18) 38%, rgba(18, 13, 10, 0.72) 100%),
+      linear-gradient(90deg, rgba(18, 13, 10, 0.28), transparent 55%);
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+    padding: 0 var(--gutter) 7.5rem;
+    max-width: 42rem;
+  }
+
+  .kicker {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1.4rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .kicker .sub {
+    color: var(--color-beige);
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: var(--text-hero);
+    max-width: 8ch;
+  }
+
+  .lede {
+    margin: 1.3rem 0 2rem;
+    max-width: 28ch;
+    color: rgba(245, 239, 230, 0.86);
+    font-size: 1.05rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    width: max-content;
+    max-width: 100%;
+  }
+
+  .kicker {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1.4rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .kicker .sub {
+    color: var(--color-beige);
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: var(--text-hero);
+    max-width: 8ch;
+  }
+
+  .lede {
+    margin: 1.3rem 0 2rem;
+    max-width: 28ch;
+    color: rgba(245, 239, 230, 0.86);
+    font-size: 1.05rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .place {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 1.6rem;
+    z-index: 1;
+    font-size: 0.66rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .scroll {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 1.5rem;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .scroll i {
+    display: block;
+    width: 1px;
+    height: 2.4rem;
+    background: rgba(245, 239, 230, 0.45);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-cream);
+    animation: scrollLine 1.8s var(--ease) infinite;
+  }
+
+  @keyframes heroZoom {
+    from { transform: scale(1.06); }
+    to { transform: scale(1); }
+  }
+
+  @keyframes scrollLine {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  @media (max-width: 700px) {
+    .hero {
+      min-height: 92svh;
+    }
+
+    .content {
+      max-width: none;
+      padding-bottom: 6.5rem;
+    }
+
+    .actions {
+      width: 100%;
+      flex-direction: column;
+    }
+
+    .actions :global(.btn) {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .media :global(img),
+    .scroll i::after {
+      animation: none;
+    }
+  }
+</style>
