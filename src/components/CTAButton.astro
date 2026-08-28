@@ -1,4 +1,6 @@
 ---
+import { withBase } from "../lib/paths";
+
 interface Props {
   href: string;
   label: string;
@@ -8,12 +10,13 @@ interface Props {
 }
 
 const { href, label, variant = "primary", full = false, ariaLabel } = Astro.props;
+const resolved = withBase(href);
 const external = href.startsWith("http");
 ---
 
 <a
   class:list={["btn", `btn-${variant}`, { "btn-full": full }]}
-  href={href}
+  href={resolved}
   aria-label={ariaLabel || label}
   target={external ? "_blank" : undefined}
   rel={external ? "noreferrer" : undefined}

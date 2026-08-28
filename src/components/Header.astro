@@ -1,5 +1,6 @@
 ---
 import { site, nav } from "../data/site";
+import { withBase } from "../lib/paths";
 
 interface Props {
   overlay?: boolean;
@@ -7,11 +8,15 @@ interface Props {
 
 const { overlay = false } = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) => {
+  const current = withBase(href).replace(/\/$/, "") || "/";
+  return pathname === current || pathname === current.replace(/\/$/, "");
+};
 ---
 
 <header class:list={["site-header", { overlay }]} data-header>
   <div class="bar">
-    <a class="logo" href="/" aria-label={`${site.name} ana sayfa`}>
+    <a class="logo" href={withBase("/")} aria-label={`${site.name} ana sayfa`}>
       <span class="logo-name">{site.name}</span>
       <span class="logo-sub">{site.tagline}</span>
     </a>
@@ -19,9 +24,9 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
     <nav class="desktop-nav" aria-label="Ana menü">
       {nav.map((item) => (
         <a
-          href={item.href}
-          class:list={["nav-link", { active: pathname === item.href }]}
-          aria-current={pathname === item.href ? "page" : undefined}
+          href={withBase(item.href)}
+          class:list={["nav-link", { active: isActive(item.href) }]}
+          aria-current={isActive(item.href) ? "page" : undefined}
         >
           {item.label}
         </a>
@@ -29,7 +34,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
     </nav>
 
     <div class="right">
-      <a class="cta" href="/menu">Menüyü Gör →</a>
+      <a class="cta" href={withBase("/menu")}>Menüyü Gör →</a>
       <button
         class="menu-toggle"
         type="button"

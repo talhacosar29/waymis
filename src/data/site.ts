@@ -4,7 +4,7 @@ export const site = {
   tagline: "Tost & Coffee",
   city: "Üsküdar / İstanbul",
   neighborhood: "Üsküdar",
-  url: "https://waymis.com.tr",
+  url: "https://talhacosar29.github.io/waymis",
   locale: "tr_TR",
   lang: "tr",
   instagram: "https://www.instagram.com/waymisturkiye/",

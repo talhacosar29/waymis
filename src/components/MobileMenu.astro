@@ -1,5 +1,6 @@
 ---
 import { nav, site } from "../data/site";
+import { withBase } from "../lib/paths";
 ---
 
 <div
@@ -15,10 +16,10 @@ import { nav, site } from "../data/site";
     <p class="eyebrow">Menü</p>
     <nav>
       {nav.map((item) => (
-        <a href={item.href}>{item.label}</a>
+        <a href={withBase(item.href)}>{item.label}</a>
       ))}
     </nav>
-    <a class="visit" href="/menu">Menüyü Gör →</a>
+    <a class="visit" href={withBase("/menu")}>Menüyü Gör →</a>
     <p class="place">{site.city}</p>
   </div>
 </div>

@@ -2,6 +2,7 @@
 import { site, nav } from "../data/site";
 import { location } from "../data/locations";
 import { copy } from "../data/content";
+import { withBase } from "../lib/paths";
 ---
 
 <footer class="footer">
@@ -16,7 +17,7 @@ import { copy } from "../data/content";
 
       <nav aria-label="Alt menü">
         {nav.filter((item) => item.href !== "/").map((item) => (
-          <a href={item.href}>{item.label}</a>
+          <a href={withBase(item.href)}>{item.label}</a>
         ))}
       </nav>
 

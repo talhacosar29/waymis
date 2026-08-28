@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/paths";
 ---
 
 <BaseLayout
@@ -12,7 +13,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <p class="eyebrow">404</p>
       <h1 class="serif">Bu masa boş.</h1>
       <p>Aradığınız sayfa yok. Menüye ya da ana sayfaya dönebilirsiniz.</p>
-      <a class="btn btn-primary" href="/">Ana Sayfa</a>
+      <a class="btn btn-primary" href={withBase("/")}>Ana Sayfa</a>
     </div>
   </section>
 </BaseLayout>

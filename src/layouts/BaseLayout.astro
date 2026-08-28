@@ -6,6 +6,7 @@ import MobileMenu from "../components/MobileMenu.astro";
 import Footer from "../components/Footer.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { site } from "../data/site";
+import { withBase } from "../lib/paths";
 
 interface Props {
   title: string;
@@ -18,10 +19,11 @@ const {
   title,
   description,
   overlayHeader = true,
-  canonical = new URL(Astro.url.pathname.replace(/\/$/, "") || "/", site.url).toString(),
+  canonical = new URL(Astro.url.pathname, Astro.site).toString(),
 } = Astro.props;
 
 const ogImage = `${site.url}/og.jpg`;
+const asset = (file: string) => withBase(`/${file}`);
 ---
 
 <!doctype html>
@@ -46,9 +48,9 @@ const ogImage = `${site.url}/og.jpg`;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" href={asset("favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset("favicon.svg")} />
+    <link rel="manifest" href={asset("site.webmanifest")} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
